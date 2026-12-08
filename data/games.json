@@ -1,0 +1,7 @@
+[
+  { "code": "G1", "name": "Octet Hunter", "lesson": 10, "description": "Quy tắc octet, sự hình thành ion" },
+  { "code": "G2", "name": "Xây mạng tinh thể ion", "lesson": 11, "description": "Liên kết ion và hợp chất ion" },
+  { "code": "G3", "name": "Lewis Lab", "lesson": 12, "description": "Liên kết cộng hoá trị, công thức Lewis, liên kết σ và π" },
+  { "code": "G4", "name": "Cuộc đua nhiệt độ sôi", "lesson": 13, "description": "Tương tác van der Waals và liên kết hydrogen" },
+  { "code": "G5", "name": "Đấu trường liên kết", "lesson": 14, "description": "Tổng hợp Bài 10–13: phân loại liên kết và tính chất vật lí" }
+]

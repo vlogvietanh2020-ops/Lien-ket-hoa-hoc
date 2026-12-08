@@ -1,0 +1,35 @@
+# Render Blueprint: tạo 1 cơ sở dữ liệu PostgreSQL + 1 dịch vụ web Node.js và nối chúng với nhau.
+# Dùng: Render Dashboard → New → Blueprint → chọn repository này (xem docs/03-trien-khai-render.md).
+#
+# LƯU Ý gói miễn phí (kiểm tra lại trên trang giá của Render trước khi dùng thật):
+#  - Dịch vụ web "ngủ" sau ~15 phút không có truy cập; lần mở đầu mất khoảng một phút.
+#  - PostgreSQL miễn phí hết hạn sau 30 ngày và không có bản sao lưu tự động.
+#    => Hãy tải bản sao lưu từ trang giáo viên trước/sau mỗi buổi dùng.
+databases:
+  - name: pta-db
+    databaseName: pta
+    user: pta
+    plan: free
+
+services:
+  - type: web
+    name: periodic-table-adventure
+    runtime: node
+    plan: free
+    buildCommand: npm install --omit=dev
+    startCommand: npm start
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: NODE_VERSION
+        value: "20"
+      - key: NODE_ENV
+        value: production
+      - key: DATABASE_URL
+        fromDatabase:
+          name: pta-db
+          property: connectionString
+      - key: ADMIN_PASSWORD
+        sync: false            # Render sẽ hỏi bạn nhập khi tạo Blueprint
+      - key: SESSION_SECRET
+        generateValue: true    # Render tự sinh chuỗi ngẫu nhiên

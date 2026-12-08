@@ -1,0 +1,22 @@
+{
+  "name": "periodic-table-adventure",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Periodic Table Adventure - website trò chơi trắc nghiệm trực tuyến Hóa học 10 (Chương 3: Liên kết hóa học)",
+  "main": "server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test",
+    "check:bank": "node scripts/check-bank.js",
+    "make:samples": "node scripts/make-samples.js",
+    "start:env": "node --env-file=.env server.js"
+  },
+  "dependencies": {
+    "pg": "^8.13.0"
+  },
+  "license": "UNLICENSED"
+}
